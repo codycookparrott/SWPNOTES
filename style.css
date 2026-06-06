@@ -1,0 +1,373 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600&display=swap');
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #ffffff;
+  --text: #000000;
+  --muted: #888;
+  --purple: #000000;
+  --essays: #000000;
+  --creative: #000000;
+  --notes: #000000;
+  --sidebar-width: 220px;
+}
+
+html {
+  font-size: 18px;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  line-height: 1.7;
+  min-height: 100vh;
+}
+
+/* Layout */
+
+.site-wrapper {
+  display: grid;
+  grid-template-columns: var(--sidebar-width) 1fr;
+  min-height: 100vh;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  gap: 4rem;
+}
+
+/* Sidebar */
+
+.sidebar {
+  padding: 3rem 0 3rem;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.site-name {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-size: 2.4rem;
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--purple);
+  text-decoration: none;
+  display: block;
+  margin-bottom: 2.5rem;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+nav a {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 400;
+  font-size: 1.3rem;
+  text-decoration: none;
+  line-height: 1.4;
+  display: block;
+  padding: 0.1rem 0;
+  transition: opacity 0.1s;
+}
+
+nav a:hover {
+  opacity: 0.7;
+}
+
+nav a.essays      { color: var(--purple); }
+nav a.creative    { color: var(--purple); }
+nav a.notes       { color: var(--purple); }
+nav a.active      { text-decoration: underline; text-underline-offset: 3px; }
+
+/* Main content */
+
+main {
+  padding: 3rem 0 6rem;
+  border-left: 1px solid rgba(0,0,0,0.1);
+  padding-left: 4rem;
+}
+
+/* Home page */
+
+.home-intro {
+  margin-bottom: 3rem;
+}
+
+.home-intro h1 {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-size: 2rem;
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.25;
+  margin-bottom: 1.25rem;
+  max-width: 480px;
+}
+
+.bio {
+  margin-bottom: 4rem;
+  padding-bottom: 3rem;
+  border-bottom: 1px solid rgba(0,0,0,0.1);
+}
+
+.bio p {
+  max-width: 500px;
+  color: var(--muted);
+  margin-bottom: 0.9rem;
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.bio p:last-child {
+  margin-bottom: 0;
+}
+
+/* Section links on home */
+
+.home-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.home-section-link {
+  display: block;
+  padding: 1.5rem 0;
+  border-top: 1px solid rgba(0,0,0,0.1);
+  text-decoration: none;
+  color: inherit;
+}
+
+.home-section-link:last-child {
+  border-bottom: 1px solid rgba(0,0,0,0.1);
+}
+
+.section-title {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 1.2rem;
+  font-weight: 400;
+  display: block;
+  margin-bottom: 0.2rem;
+}
+
+.home-section-link:nth-child(1) .section-title { color: var(--essays); }
+.home-section-link:nth-child(2) .section-title { color: var(--creative); }
+.home-section-link:nth-child(3) .section-title { color: var(--notes); }
+
+.section-desc {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-size: 0.95rem;
+  color: var(--muted);
+  font-style: italic;
+}
+
+/* Inner pages */
+
+.page-header {
+  margin-bottom: 3rem;
+}
+
+.page-header h1 {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 0.25rem;
+}
+
+.page-header h1.essays-title   { color: var(--essays); }
+.page-header h1.creative-title { color: var(--creative); }
+.page-header h1.notes-title    { color: var(--notes); }
+
+.page-header .page-desc {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-size: 1rem;
+  font-style: italic;
+  color: var(--muted);
+}
+
+/* Entry list */
+
+.entry-list {
+  list-style: none;
+}
+
+.entry {
+  padding: 2.25rem 0;
+  border-top: 1px solid rgba(0,0,0,0.1);
+  max-width: 580px;
+}
+
+.entry:last-child {
+  border-bottom: 1px solid rgba(0,0,0,0.1);
+}
+
+.entry-date {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 300;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  text-transform: uppercase;
+  margin-bottom: 0.4rem;
+}
+
+.entry-title {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-size: 1.5rem;
+  font-weight: 400;
+  margin-bottom: 0.6rem;
+}
+
+.entry-excerpt {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* Draft entries */
+
+.draft-entry {
+  opacity: 0.55;
+}
+
+.draft-note {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 300;
+  color: var(--muted);
+  font-style: italic;
+  margin-bottom: 1rem;
+  margin-top: 0.25rem;
+  border-left: 2px solid rgba(0,0,0,0.15);
+  padding-left: 0.75rem;
+  line-height: 1.6;
+}
+
+/* Poem & prose body */
+
+.poem {
+  font-size: 1.05rem;
+  line-height: 1.65;
+  margin-top: 1rem;
+}
+
+.poem p {
+  margin: 0;
+}
+
+.prose {
+  margin-top: 1rem;
+}
+
+.prose p {
+  margin-bottom: 1.1rem;
+  max-width: 520px;
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+.prose p:last-child {
+  margin-bottom: 0;
+}
+
+blockquote {
+  margin: 1.25rem 0 1.25rem 1.25rem;
+  font-style: italic;
+  color: var(--muted);
+  line-height: 1.75;
+  border-left: 2px solid rgba(0,0,0,0.12);
+  padding-left: 1rem;
+}
+
+.entry-excerpt-label {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 300;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+  margin-bottom: 0.5rem;
+  margin-top: 0.25rem;
+  font-style: italic;
+}
+
+/* Empty state */
+
+.empty-state {
+  padding: 2rem 0;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 300;
+  color: var(--muted);
+  letter-spacing: 0.06em;
+  font-style: italic;
+}
+
+/* Footer */
+
+footer {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 300;
+  color: var(--muted);
+  letter-spacing: 0.06em;
+  padding: 2rem 0 2rem 4rem;
+  border-top: 1px solid rgba(0,0,0,0.1);
+  border-left: 1px solid rgba(0,0,0,0.1);
+  margin-left: calc(var(--sidebar-width) + 4rem);
+}
+
+/* Mobile */
+
+@media (max-width: 680px) {
+  .site-wrapper {
+    grid-template-columns: 1fr;
+    gap: 0;
+    padding: 0 1.25rem;
+  }
+
+  .sidebar {
+    position: static;
+    height: auto;
+    padding: 2rem 0 1.5rem;
+    border-bottom: 1px solid rgba(0,0,0,0.1);
+  }
+
+  .site-name {
+    font-size: 1.8rem;
+    margin-bottom: 1.25rem;
+  }
+
+  nav ul {
+    flex-direction: row;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+  }
+
+  nav a {
+    font-size: 1rem;
+  }
+
+  main {
+    border-left: none;
+    padding-left: 0;
+    padding-top: 2rem;
+  }
+
+  footer {
+    margin-left: 0;
+    padding-left: 0;
+    border-left: none;
+  }
+}
