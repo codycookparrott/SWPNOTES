@@ -83,13 +83,17 @@ nav a {
 }
 
 nav a:hover {
-  opacity: 0.7;
+  color: #e8a0a8 !important;
 }
 
 nav a.essays      { color: var(--purple); }
 nav a.creative    { color: var(--purple); }
 nav a.notes       { color: var(--purple); }
 nav a.active      { text-decoration: underline; text-underline-offset: 3px; }
+
+a:hover {
+  color: #e8a0a8 !important;
+}
 
 /* Main content */
 
@@ -164,6 +168,10 @@ main {
 .home-section-link:nth-child(1) .section-title { color: var(--essays); }
 .home-section-link:nth-child(2) .section-title { color: var(--creative); }
 .home-section-link:nth-child(3) .section-title { color: var(--notes); }
+
+.home-section-link:hover .section-title {
+  color: #e8a0a8 !important;
+}
 
 .section-desc {
   font-family: 'Space Grotesk', system-ui, sans-serif;
